@@ -13,8 +13,16 @@
           "label": "Off"
         },
         {
+          "value": "2",
+          "label": "2"
+        },
+        {
           "value": "4",
           "label": "4"
+        },
+        {
+          "value": "6",
+          "label": "6"
         },
         {
           "value": "8",
@@ -26,6 +34,48 @@
         }
       ],
       "set": {
+        "2": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 2,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 2,
+                "border": {
+                  "width": 2,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "padding": 0
+          }
+        },
         "4": {
           "sheet": {
             "background": "chrome",
@@ -38,6 +88,48 @@
             "content": {
               "pane": {
                 "gap": 4,
+                "border": {
+                  "width": 2,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          },
+          "panel": {
+            "background": "background",
+            "corners": {
+              "radii": [
+                11,
+                11,
+                11,
+                11
+              ],
+              "outside": "chrome"
+            },
+            "padding": 0
+          }
+        },
+        "6": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 6,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 6,
                 "border": {
                   "width": 2,
                   "color": "border"
@@ -533,6 +625,66 @@
         }
       }
     },
+    "pane_header_mode": {
+      "kind": "choice",
+      "label": "Pane header placement",
+      "description": "Moves pane headers below the terminal, reveals them on hover, or does both.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "hover",
+          "label": "On hover"
+        },
+        {
+          "value": "bottom_hover",
+          "label": "Bottom on hover"
+        }
+      ],
+      "set": {
+        "bottom": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "position": "bottom"
+                }
+              }
+            }
+          }
+        },
+        "hover": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "reveal": "hover"
+                }
+              }
+            }
+          }
+        },
+        "bottom_hover": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "position": "bottom",
+                  "reveal": "hover"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "pane_terminal_padding": {
       "kind": "choice",
       "label": "Terminal padding",
@@ -544,15 +696,43 @@
           "label": "Layout"
         },
         {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
           "value": "compact",
           "label": "Compact"
         },
         {
           "value": "roomy",
           "label": "Roomy"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
         }
       ],
       "set": {
+        "none": {
+          "root": {
+            "terminal_padding": [
+              0,
+              0
+            ]
+          }
+        },
+        "tight": {
+          "root": {
+            "terminal_padding": [
+              2,
+              4
+            ]
+          }
+        },
         "compact": {
           "root": {
             "terminal_padding": [
@@ -568,11 +748,377 @@
               24
             ]
           }
+        },
+        "wide": {
+          "root": {
+            "terminal_padding": [
+              24,
+              36
+            ]
+          }
         }
       }
+    },
+    "header_title": {
+      "kind": "choice",
+      "label": "Pane header title",
+      "description": "Controls which pane details appear first in the header.",
+      "default": "stock",
+      "choices": [
+        {
+          "value": "stock",
+          "label": "Stock"
+        },
+        {
+          "value": "name_folder",
+          "label": "Name and folder"
+        },
+        {
+          "value": "name_branch",
+          "label": "Name and branch"
+        },
+        {
+          "value": "agent_first",
+          "label": "Agent first"
+        },
+        {
+          "value": "title_first",
+          "label": "Title first"
+        },
+        {
+          "value": "name_only",
+          "label": "Name only"
+        }
+      ]
+    },
+    "manual_label_first": {
+      "kind": "switch",
+      "label": "Manual pane name first",
+      "description": "Gives manually assigned pane names priority in the header.",
+      "default": true
+    },
+    "header_focus_cue": {
+      "kind": "choice",
+      "label": "Pane header focus cue",
+      "description": "Marks the focused pane in its header.",
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "bar",
+          "label": "Bar"
+        },
+        {
+          "value": "dot",
+          "label": "Dot"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        },
+        {
+          "value": "tint",
+          "label": "Tint"
+        },
+        {
+          "value": "frame",
+          "label": "Frame"
+        }
+      ]
+    },
+    "header_accents": {
+      "kind": "choice",
+      "label": "Pane header accents",
+      "description": "Adds color to terminal labels, status indicators, or both.",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "labels",
+          "label": "Labels"
+        },
+        {
+          "value": "status",
+          "label": "Status"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ]
+    },
+    "header_rule": {
+      "kind": "choice",
+      "label": "Pane header rule",
+      "description": "Draws a line between the header and terminal.",
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        }
+      ]
+    },
+    "header_resting_text": {
+      "kind": "choice",
+      "label": "Unfocused header text",
+      "description": "Adjusts text contrast in headers without focus.",
+      "default": "stock",
+      "choices": [
+        {
+          "value": "stock",
+          "label": "Stock"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "faint",
+          "label": "Faint"
+        },
+        {
+          "value": "quiet",
+          "label": "Quiet"
+        }
+      ]
+    },
+    "header_type": {
+      "kind": "choice",
+      "label": "Pane header typography",
+      "description": "Changes the size or weight of pane header text.",
+      "default": "stock",
+      "choices": [
+        {
+          "value": "stock",
+          "label": "Stock"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "bold",
+          "label": "Bold"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ]
+    },
+    "active_tab": {
+      "kind": "choice",
+      "label": "Active tab style",
+      "description": "Changes the appearance of the selected tab.",
+      "default": "sheet",
+      "choices": [
+        {
+          "value": "sheet",
+          "label": "Sheet"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "raised",
+          "label": "Raised"
+        },
+        {
+          "value": "contrast",
+          "label": "Contrast"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "theme",
+          "label": "Theme"
+        }
+      ]
+    },
+    "spaces_padding": {
+      "kind": "choice",
+      "label": "Spaces padding",
+      "description": "Changes the padding inside the Spaces list.",
+      "default": "stock",
+      "choices": [
+        {
+          "value": "stock",
+          "label": "Stock"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "roomy",
+          "label": "Roomy"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ]
+    },
+    "agents_padding": {
+      "kind": "choice",
+      "label": "Agents padding",
+      "description": "Changes the padding inside the Agents list.",
+      "default": "stock",
+      "choices": [
+        {
+          "value": "stock",
+          "label": "Stock"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "roomy",
+          "label": "Roomy"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ]
+    },
+    "popup_corners": {
+      "kind": "choice",
+      "label": "Popup corners",
+      "description": "Chooses the corner shape for pack menus and the terminal popup.",
+      "default": "herdr",
+      "choices": [
+        {
+          "value": "herdr",
+          "label": "Herdr"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "round",
+          "label": "Round"
+        }
+      ]
+    },
+    "popup_border": {
+      "kind": "choice",
+      "label": "Popup border",
+      "description": "Chooses the border style for pack menus and the terminal popup.",
+      "default": "solid",
+      "choices": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    "popup_size": {
+      "kind": "choice",
+      "label": "Terminal popup size",
+      "description": "Chooses the dimensions of the terminal popup.",
+      "default": "medium",
+      "choices": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        },
+        {
+          "value": "tall",
+          "label": "Tall"
+        }
+      ]
+    },
+    "popup_mode": {
+      "kind": "choice",
+      "label": "Terminal popup mode",
+      "description": "Opens the terminal popup as a dialog or a window.",
+      "default": "dialog",
+      "choices": [
+        {
+          "value": "dialog",
+          "label": "Dialog"
+        },
+        {
+          "value": "window",
+          "label": "Window"
+        }
+      ]
     }
   },
-  "preview": "mods/sheet-tabs/preview.svg",
+  "preview": "mods/pane-focus-tabs/preview.svg",
   "titlebar": "none",
   "traffic_lights": [
     12,
@@ -602,7 +1148,7 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-side",
+            "mod": "pane-focus-side",
             "props": {
               "part": "top"
             }
@@ -626,7 +1172,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "pane-focus-side",
                 "props": {
                   "part": "spaces"
                 }
@@ -640,7 +1186,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "pane-focus-side",
                 "props": {
                   "part": "agents"
                 }
@@ -655,7 +1201,7 @@
             "px": 32
           },
           "content": {
-            "mod": "sheet-side",
+            "mod": "pane-focus-side",
             "props": {
               "part": "foot"
             }
@@ -676,7 +1222,7 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-tabs"
+            "mod": "pane-focus-tabs"
           }
         },
         {
@@ -729,7 +1275,7 @@
                       "lone": true,
                       "header": {
                         "content": {
-                          "mod": "sheet-pane"
+                          "mod": "pane-focus-header"
                         },
                         "program_background": true,
                         "height": 32
