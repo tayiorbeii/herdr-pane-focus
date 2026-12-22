@@ -39,7 +39,7 @@
               "pane": {
                 "gap": 4,
                 "border": {
-                  "width": 1,
+                  "width": 2,
                   "color": "border"
                 },
                 "corners": {
@@ -81,7 +81,7 @@
               "pane": {
                 "gap": 8,
                 "border": {
-                  "width": 1,
+                  "width": 2,
                   "color": "border"
                 },
                 "corners": {
@@ -123,7 +123,7 @@
               "pane": {
                 "gap": 12,
                 "border": {
-                  "width": 1,
+                  "width": 2,
                   "color": "border"
                 },
                 "corners": {
@@ -348,15 +348,15 @@
                       "gap": 1,
                       "background": "background",
                       "border": {
-                        "width": 1,
+                        "width": 2,
                         "color": "background"
                       },
                       "focus": {
-                        "width": 1,
+                        "width": 2,
                         "color": "accent"
                       },
                       "focus_lone": false,
-                      "veil": 0.15,
+                      "veil": 0.35,
                       "lone": true,
                       "header": {
                         "content": {

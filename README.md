@@ -1,6 +1,6 @@
 # Herdr Pane Focus
 
-An optional layout and two standalone themes for Herdr Desktop 0.1.21. The layout keeps the stock sidebar, tabs, pane headers, and equal 1 px resting and focused borders. Ink uses graphite and lavender. Paper uses warm off-white and plum.
+An optional layout and two standalone themes for Herdr Desktop 0.1.21. The layout keeps the stock sidebar, tabs, and pane headers while thickening the equal resting and focused pane border to 2 px (zero resize on focus switch) and increasing the inactive-pane dimming veil to `0.35`. Ink uses graphite and lavender. Paper uses warm off-white and plum.
 
 ## Install in Herdr Desktop
 
@@ -67,14 +67,14 @@ Edit the installed theme JSON files to tune terminal or UI colors:
 
 In `layouts/herdr-pane-focus.json`, find the `"id": "main"` block (`content.pane`) to adjust pane geometry:
 
-- `focus`: `{ "width": 1, "color": "accent" }` — focused pane border thickness (logical px) and color role.
-- `border`: `{ "width": 1, "color": "background" }` — unfocused pane border when `pane_gaps` is `off` (switched to `"border"` when `pane_gaps` is `4`, `8`, or `12`).
+- `focus`: `{ "width": 2, "color": "accent" }` — focused pane border thickness (logical px) and color role. Keep `border.width` equal to `focus.width` so switching focus does not resize terminal grids.
+- `border`: `{ "width": 2, "color": "background" }` — unfocused pane border when `pane_gaps` is `off` (switched to `"border"` when `pane_gaps` is `4`, `8`, or `12`).
 - `focus_lone`: `false` by default; set `true` to highlight the pane border even when only a single unsplit pane is open.
-- `veil`: `0.15` — dimming overlay (`0.0`–`1.0`) on unfocused panes; increase for stronger focus contrast or set `0` to disable dimming.
+- `veil`: `0.35` — dimming overlay (`0.0`–`1.0`) on unfocused panes; increase for stronger focus contrast or set `0` to disable dimming.
 - `header`: `{ "height": 32, "program_background": true }` — pane header bar height and background tinting.
 
 ## Compatibility and license
 
 The files were checked against the v0.1.21 layout and theme parsers. GUI and terminal resize behavior across display scales still need fixture verification.
 
-The layout is [Herdr Desktop's Main layout at v0.1.21](https://github.com/herdrdev/herdr-app/blob/4e6c8b3b3a146925aeae9069d4c06d328c2c44a1/defaults/layouts/main.json), distributed under a new filename without edits to its JSON. It relies on Herdr Desktop's bundled UI components. This pack is licensed under [Apache 2.0](LICENSE).
+The layout is adapted from [Herdr Desktop's Main layout at v0.1.21](https://github.com/herdrdev/herdr-app/blob/4e6c8b3b3a146925aeae9069d4c06d328c2c44a1/defaults/layouts/main.json) with equal 2 px resting/focused pane borders (`border.width` and `focus.width`) and stronger inactive-pane dimming (`veil: 0.35`). It relies on Herdr Desktop's bundled UI components. This pack is licensed under [Apache 2.0](LICENSE).
