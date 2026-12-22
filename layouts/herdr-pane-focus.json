@@ -1,4 +1,5 @@
 {
+  "_notice": "herdr-pane-focus layout, modified from the Herdr Desktop v0.1.21 Main layout. Licensed under Apache-2.0; see NOTICE in https://github.com/tayiorbeii/herdr-pane-focus.",
   "id": "root",
   "type": "row",
   "options": {

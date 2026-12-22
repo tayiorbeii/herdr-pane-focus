@@ -23,7 +23,7 @@ herdr-app do app.theme '{"name":"herdr-pane-paper"}'
 
 For a custom App home (`$HERDR_APP_HOME`), use its `layouts/`, `mods/`, and `themes/` folders instead. The picker saves each theme to its matching light or dark slot on the active layout. The themes also work on other layouts.
 
-**Updating from an earlier version:** copy the `mods/` folders as well as the layout. The layout now draws the sidebar, tabs, and pane headers through the pack mods. With every option at its default, they render the same as before.
+**Updating from an earlier version:** copy the `mods/` folders as well as the layout. The layout now draws the sidebar, tabs, and pane headers through the pack mods. With every option at its default, they render the same as before. The pack mods keep their own saved state, so folded helpers and machine groups, and each space's Files or Changes pick, start fresh once after the update.
 
 **Removing the pack:** switch back to your previous layout, then remove `layouts/herdr-pane-focus.json` and the four `mods/pane-focus-*` folders. If another layout uses either theme, pick a replacement there before removing the theme files.
 
@@ -66,7 +66,7 @@ Open **Settings → Look → Layout** while `herdr-pane-focus` is active, or set
 | `sidebar_button` | `rail`, `hide` | `rail` | The sidebar button folds the sidebar to a rail or hides it. |
 | `space_marks` | `color`, `letter` | `color` | Color dots or letters for spaces. |
 | `helpers` | `show`, `folded` | `show` | Shows or folds helper sub-agent rows. |
-| `spaces_padding`, `agents_padding` | `stock`, `none`, `compact`, `roomy`, `wide` | `stock` | Padding around the Spaces and Agents lists, `[vertical, horizontal]` in px: stock `[0, 8]`, none `[0, 0]`, compact `[4, 4]`, roomy `[8, 12]`, wide `[12, 16]`. Vertical padding scrolls with the list. The rail, sidebar width, and click targets stay the same. |
+| `spaces_padding`, `agents_padding` | `stock`, `none`, `compact`, `roomy`, `wide` | `stock` | Padding around the Spaces and Agents lists, `[vertical, horizontal]` in px: stock `[0, 8]`, none `[0, 0]`, compact `[4, 4]`, roomy `[8, 12]`, wide `[12, 16]`. Vertical padding scrolls with the list. Horizontal padding insets the rows, so the margin beside them is not clickable. The rail and sidebar width stay the same. |
 | `popup_corners` | `herdr`, `square`, `soft`, `round` | `herdr` | Corner radius of the pack's menus (tab overflow, space, and machine menus) and the terminal popup: Herdr's own frame, or a pack-drawn card with 0, 12, or 18 px corners. |
 | `popup_border` | `solid`, `double`, `dashed`, `accent`, `none` | `solid` | Border of those pack-drawn cards. On the terminal popup, `dashed` draws a solid frame with a dashed rule under the title. |
 | `popup_size` | `small`, `medium`, `large`, `wide`, `tall` | `medium` | Terminal popup size: 560×320 px, 760×440 px, or 80%×75%, 90%×45%, 50%×85% of the window. |
@@ -99,7 +99,7 @@ You can also adjust zoom, appearance (`"system"`, `"dark"`, or `"light"`), font 
 
 ### Terminal popup
 
-Run **Terminal popup** from the command palette, or `herdr-app do mod.open '{"name":"pane-focus-popup"}'`, to open a login shell in a floating card. It starts in the focused pane's folder, or in your home folder for remote spaces. Running the command again closes it. So does the close button, typing `exit`, or clicking outside the dialog. <kbd>Esc</kbd> goes to the shell, as it does in panes.
+Run **Terminal popup** from the command palette, or `herdr-app do mod.open '{"name":"pane-focus-popup"}'`, to open your shell in a floating card. It starts in the focused pane's folder, or in your home folder for remote spaces. Running the command again closes it. So does the close button, typing `exit`, or clicking outside the dialog. <kbd>Esc</kbd> goes to the shell, as it does in panes.
 
 Closing the popup ends its shell. Popup shells are labeled `pane_focus_popup=1` and never appear as tabs or panes. If one is left behind, for example because the app quit while the popup was open, the next open cleans it up.
 
@@ -181,7 +181,7 @@ Some styling stays with Herdr itself, so the pack can't change it:
 - **Dimming covers the whole pane.** Inactive panes fade through the veil overlay. The pack can't tint or dim individual terminal cells or text colors. `header_resting_text` fades only the header.
 - **Herdr's own overlays keep their frame.** Settings, the command palette, the terminal right-click menu, and notifications keep Herdr's frame with 8 px corners. The pack restyles only the menus and popup it opens.
 - **The popup terminal uses the theme background.** The popup's card, border, padding, and title bar follow the popup options and roles. The terminal cells inside use the theme's `background`, like every pane.
-- **The popup survives layout switches.** Like Herdr's own dialogs, an open popup stays open when you switch layouts. Close it with any of the ways above.
+- **A dialog popup survives layout switches.** Like Herdr's own dialogs, an open `dialog` popup stays open when you switch layouts. A `window` popup belongs to its layout, so switching layouts closes it and ends its shell.
 
 ## Screenshot gallery
 

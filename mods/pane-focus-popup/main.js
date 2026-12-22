@@ -9,6 +9,7 @@ import { opt } from "./options.js";
 
 const MOD = "pane-focus-popup";
 const STATE = "pane_focus_popup";
+const OWNER = "pane_focus_popup_owner";
 const SIZES = {
   small: [560, 320],
   medium: [760, 440],
@@ -78,16 +79,28 @@ function closePopup(state, overlay = state.overlay) {
   return killing;
 }
 
+// Each app home tags its popup shells with its own id, so cleanup never
+// touches shells that another Desktop sharing the same core opened.
+function ownerId() {
+  const existing = shared(OWNER);
+  if (typeof existing === "string" && /^[a-z0-9]{6,32}$/.test(existing)) return existing;
+  const id = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 32);
+  setShared(OWNER, id);
+  return id;
+}
+
 export default class TerminalPopup extends View {
   async launch(launcher) {
     if (checking() || this.closed) return;
 
     let address;
     try {
+      const owner = ownerId();
       const state = shared(STATE);
       const activeAddress = state?.phase === "open" ? state.address : null;
+      // A launch cancelled while its shell was starting can leave one behind.
       for (const terminal of terminals()) {
-        if (terminal.labels?.[STATE] === "1" && terminal.address !== activeAddress) {
+        if (terminal.labels?.[STATE] === owner && terminal.address !== activeAddress) {
           void hc(["kill", terminal.address]).catch(() => {});
         }
       }
@@ -103,9 +116,9 @@ export default class TerminalPopup extends View {
       setShared(STATE, { phase: "opening", gen, layout });
       const space = spaces().find((entry) => entry.active);
       const cwd = (space?.machine === null ? focused()?.cwd : null) || home();
+      // No program: the core starts the machine's own shell (PowerShell on Windows).
       const result = await hc([
-        "run", "--json", "--bg", "--cwd", cwd, "--label", "pane_focus_popup=1",
-        "--", "sh", "-lc", 'exec "${SHELL:-/bin/sh}" -l',
+        "run", "--json", "--bg", "--cwd", cwd, "--label", `${STATE}=${owner}`,
       ]);
       if (result.code !== 0) throw new Error("Could not start the shell");
       const started = JSON.parse(result.stdout);
