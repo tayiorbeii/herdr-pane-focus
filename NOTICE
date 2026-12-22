@@ -1,0 +1,9 @@
+herdr-pane-focus
+Licensed under the Apache License 2.0 (Apache-2.0).
+
+Includes code derived from Herdr Desktop v0.1.21
+(https://github.com/herdrdev/herdr-app), Apache License 2.0.
+Derived files carry modification notices.
+
+Includes Lucide icons (ISC) and Feather-derived icons (MIT) as shipped with
+Herdr Desktop. See licenses/LICENSE-Lucide.txt.
