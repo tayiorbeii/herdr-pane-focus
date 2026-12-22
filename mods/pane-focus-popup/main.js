@@ -104,7 +104,7 @@ export default class TerminalPopup extends View {
       const space = spaces().find((entry) => entry.active);
       const cwd = (space?.machine === null ? focused()?.cwd : null) || home();
       const result = await hc([
-        "run", "--json", "--cwd", cwd, "--label", "pane_focus_popup=1",
+        "run", "--json", "--bg", "--cwd", cwd, "--label", "pane_focus_popup=1",
         "--", "sh", "-lc", 'exec "${SHELL:-/bin/sh}" -l',
       ]);
       if (result.code !== 0) throw new Error("Could not start the shell");
@@ -114,7 +114,7 @@ export default class TerminalPopup extends View {
       }
       address = started.address;
       if (shared(STATE)?.gen !== gen) {
-        void hc(["kill", address]).catch(() => {});
+        void exec("hc", ["kill", address]).catch(() => {});
         return;
       }
       if (shared("layout") !== layout) {
@@ -133,7 +133,7 @@ export default class TerminalPopup extends View {
       });
       setShared(STATE, { phase: "open", gen, address, overlay, layout });
     } catch {
-      if (address) void hc(["kill", address]).catch(() => {});
+      if (address) void exec("hc", ["kill", address]).catch(() => {});
       if (shared(STATE)?.gen === this.gen && !this.closed) {
         setShared(STATE, null);
         notify({ title: "Could not open the terminal popup", level: "error" });
@@ -168,10 +168,7 @@ export default class TerminalPopup extends View {
 
   render(cx) {
     const current = props();
-    if (current?.bar) {
-      if (!checking() && shared("layout") !== current.layout) this.closeBar(current);
-      return this.renderBar(current);
-    }
+    if (current?.bar) return this.renderBar(current);
     if (!checking() && current?.overlay && !this.started) {
       this.started = true;
       cx.spawn(() => this.launch(current.overlay));

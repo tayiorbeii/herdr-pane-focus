@@ -16,7 +16,10 @@ export function accentColor(t, mode, status, labels, settings) {
     const value = labels && Object.hasOwn(labels, key) ? labels[key] : null;
     if (typeof value === "string" && value) {
       const overrides = settings?.accent_colors;
-      if (overrides && Object.hasOwn(overrides, value) && overrides[value]) return overrides[value];
+      if (overrides && Object.hasOwn(overrides, value) && typeof overrides[value] === "string" && overrides[value]) {
+        const chosen = overrides[value];
+        return Object.hasOwn(t, chosen) && t[chosen] ? t[chosen] : chosen;
+      }
       if (Object.hasOwn(t, value) && t[value]) return t[value];
       if (/^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) return value;
 
