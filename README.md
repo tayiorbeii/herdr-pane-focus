@@ -18,6 +18,61 @@ The picker saves each theme to its matching light or dark slot on the active lay
 
 To remove the pack, switch back to your prior layout. If another layout references either theme, choose an available replacement there before moving the three pack files out of the App home.
 
+## Adjusting styling options
+
+You can customize layout spacing, themes, pane focus borders, and typography directly in Herdr Desktop or by editing the installed JSON files inside `~/.config/herdr-app/` (or your `$HERDR_APP_HOME`).
+
+### 1. Built-in layout options & UI controls (instant reload)
+
+Open **Settings → Layout** while `herdr-pane-focus` is active to toggle the built-in layout options, or set them under `"layouts"` in `~/.config/herdr-app/settings.json`:
+
+| Option | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `pane_gaps` | `off`, `4`, `8`, `12` | `off` | Adds gap spacing (px), `11px` rounded corners, and visible borders between split panes |
+| `sidebar_button` | `rail`, `hide` | `rail` | Collapses the sidebar to a slim rail or hides the toggle button |
+| `space_marks` | `color`, `letter` | `color` | Chooses color dots or letters for spaces in the sidebar |
+| `helpers` | `show`, `folded` | `show` | Shows or folds helper sub-agent rows |
+
+Example `~/.config/herdr-app/settings.json` snippet:
+
+```json
+{
+  "appearance": "dark",
+  "zoom": 1.0,
+  "layouts": {
+    "herdr-pane-focus": {
+      "pane_gaps": "8",
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "helpers": "show"
+    }
+  }
+}
+```
+
+You can also adjust global zoom, appearance (`"system"`, `"dark"`, or `"light"`), font family/size, `terminal_line_height`, `terminal_padding`, or `minimum_contrast` in **Settings** or `settings.json`, or run `herdr-app do app.zoom_in`, `app.zoom_out`, or `app.zoom_reset`.
+
+### 2. Customizing theme colors (`themes/herdr-pane-ink.json` & `themes/herdr-pane-paper.json`)
+
+Edit the installed theme JSON files to tune terminal or UI colors:
+
+- **Terminal palette (top-level):** `background`, `foreground`, `selection`, `cursor`, and `ansi` (16 ANSI colors).
+- **Focus & chrome roles (`colors`):**
+  - `accent` / `accent_foreground` — focused pane outline and active highlight (`#C6B6FF` in Ink, `#523C8B` in Paper).
+  - `border` — unfocused pane borders and dividers (`#596780` in Ink, `#798399` in Paper).
+  - `foreground`, `muted`, `dim` — chrome text hierarchy.
+  - `working`, `blocked`, `done`, `idle`, `unknown` — agent status colors.
+
+### 3. Customizing pane focus border & dimming veil (`layouts/herdr-pane-focus.json`)
+
+In `layouts/herdr-pane-focus.json`, find the `"id": "main"` block (`content.pane`) to adjust pane geometry:
+
+- `focus`: `{ "width": 1, "color": "accent" }` — focused pane border thickness (logical px) and color role.
+- `border`: `{ "width": 1, "color": "background" }` — unfocused pane border when `pane_gaps` is `off` (switched to `"border"` when `pane_gaps` is `4`, `8`, or `12`).
+- `focus_lone`: `false` by default; set `true` to highlight the pane border even when only a single unsplit pane is open.
+- `veil`: `0.15` — dimming overlay (`0.0`–`1.0`) on unfocused panes; increase for stronger focus contrast or set `0` to disable dimming.
+- `header`: `{ "height": 32, "program_background": true }` — pane header bar height and background tinting.
+
 ## Compatibility and license
 
 The files were checked against the v0.1.21 layout and theme parsers. GUI and terminal resize behavior across display scales still need fixture verification.
