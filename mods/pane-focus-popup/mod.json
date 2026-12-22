@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Terminal popup",
+  "palette": [
+    {
+      "title": "Terminal popup",
+      "command": "mod.open",
+      "args": { "name": "pane-focus-popup" },
+      "words": "shell scratch floating"
+    }
+  ],
+  "overlay": { "kind": "popup", "frame": "none", "width": 1, "height": 1 }
+}
