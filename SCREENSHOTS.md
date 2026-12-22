@@ -6,9 +6,9 @@ Captured in Herdr Desktop 0.1.21 with synthetic terminal content. The 8 px gaps 
 
 ## Layout settings
 
-**All four controls in Settings → Look → Layout**
+**Controls in Settings → Look → Layout**
 
-![All four controls in Settings → Look → Layout](screenshots/layout-settings.png)
+![Controls in Settings → Look → Layout](screenshots/layout-settings.png)
 
 ## Pane gaps
 
@@ -57,6 +57,10 @@ Captured in Herdr Desktop 0.1.21 with synthetic terminal content. The 8 px gaps 
 ![Ink dark theme with larger text, looser line height, and 1.2× zoom](screenshots/typography.png)
 
 ## Custom pane styling
+
+**Thick outlines, 55% fade, square corners, and roomier padding**
+
+![Desktop with the appearance presets applied](screenshots/visual-presets.png)
 
 **4 px borders, veil off, extra padding, and a 50 px header**
 

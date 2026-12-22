@@ -201,6 +201,375 @@
           "label": "Folded"
         }
       ]
+    },
+    "inactive_fade": {
+      "kind": "choice",
+      "label": "Inactive pane fade",
+      "description": "Overlay opacity on panes without focus.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "0",
+          "label": "0%"
+        },
+        {
+          "value": "15",
+          "label": "15%"
+        },
+        {
+          "value": "35",
+          "label": "35%"
+        },
+        {
+          "value": "55",
+          "label": "55%"
+        },
+        {
+          "value": "75",
+          "label": "75%"
+        }
+      ],
+      "set": {
+        "0": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.0
+              }
+            }
+          }
+        },
+        "15": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.15
+              }
+            }
+          }
+        },
+        "35": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.35
+              }
+            }
+          }
+        },
+        "55": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.55
+              }
+            }
+          }
+        },
+        "75": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.75
+              }
+            }
+          }
+        }
+      }
+    },
+    "pane_outline": {
+      "kind": "choice",
+      "label": "Pane outline",
+      "description": "Changes both widths together to keep the grid stable as focus moves.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "thin",
+          "label": "Thin"
+        },
+        {
+          "value": "thick",
+          "label": "Thick"
+        },
+        {
+          "value": "high_contrast",
+          "label": "High contrast"
+        },
+        {
+          "value": "focus_only",
+          "label": "Focus only"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "set": {
+        "thin": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 1,
+                  "color": "accent"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        },
+        "thick": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 4,
+                  "color": "accent"
+                },
+                "border": {
+                  "width": 4,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        },
+        "high_contrast": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 2,
+                  "color": "foreground"
+                },
+                "border": {
+                  "width": 2,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        },
+        "focus_only": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 2,
+                  "color": "accent"
+                },
+                "border": {
+                  "width": 2,
+                  "color": "#00000000"
+                }
+              }
+            }
+          }
+        },
+        "off": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus": {
+                  "width": 0,
+                  "color": "accent"
+                },
+                "border": {
+                  "width": 0,
+                  "color": "border"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pane_frame_background": {
+      "kind": "choice",
+      "label": "Pane frame background",
+      "description": "Colors the frame behind its contents. The terminal palette controls the terminal cells.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "chrome",
+          "label": "Chrome"
+        },
+        {
+          "value": "raised",
+          "label": "Raised"
+        }
+      ],
+      "set": {
+        "chrome": {
+          "main": {
+            "content": {
+              "pane": {
+                "background": "chrome"
+              }
+            }
+          }
+        },
+        "raised": {
+          "main": {
+            "content": {
+              "pane": {
+                "background": "raised"
+              }
+            }
+          }
+        }
+      }
+    },
+    "square_panes": {
+      "kind": "switch",
+      "label": "Square pane corners",
+      "description": "Removes the rounding added to panes by the gap presets.",
+      "default": false,
+      "set": {
+        "on": {
+          "main": {
+            "content": {
+              "pane": {
+                "corners": null,
+                "radius": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "highlight_single_pane": {
+      "kind": "switch",
+      "label": "Highlight single pane",
+      "description": "Show the focus outline on a single or zoomed pane.",
+      "default": false,
+      "set": {
+        "on": {
+          "main": {
+            "content": {
+              "pane": {
+                "focus_lone": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "pane_header_height": {
+      "kind": "choice",
+      "label": "Pane header height",
+      "description": "Changes the space reserved for pane labels.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "tall",
+          "label": "Tall"
+        }
+      ],
+      "set": {
+        "compact": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "height": 24
+                }
+              }
+            }
+          }
+        },
+        "tall": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "height": 44
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plain_pane_header": {
+      "kind": "switch",
+      "label": "Ignore program background",
+      "description": "Keep the theme background in pane headers.",
+      "default": false,
+      "set": {
+        "on": {
+          "main": {
+            "content": {
+              "pane": {
+                "header": {
+                  "program_background": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pane_terminal_padding": {
+      "kind": "choice",
+      "label": "Terminal padding",
+      "description": "Sets horizontal and vertical space around terminal text.",
+      "default": "layout",
+      "choices": [
+        {
+          "value": "layout",
+          "label": "Layout"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "roomy",
+          "label": "Roomy"
+        }
+      ],
+      "set": {
+        "compact": {
+          "root": {
+            "terminal_padding": [
+              4,
+              6
+            ]
+          }
+        },
+        "roomy": {
+          "root": {
+            "terminal_padding": [
+              16,
+              24
+            ]
+          }
+        }
+      }
     }
   },
   "preview": "mods/sheet-tabs/preview.svg",
