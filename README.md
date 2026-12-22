@@ -4,7 +4,7 @@ An optional layout and two standalone themes for Herdr Desktop 0.1.21. The layou
 
 ![Ink theme with an 8 px gap, a highlighted Build pane, and two dimmed panes](screenshots/gap-8.png)
 
-[See screenshots of the Desktop styling options](#screenshot-gallery) and [compare the terminal UI settings in PR #15](#compatibility-with-herdr-pr-15).
+[See screenshots of the Desktop styling options](#screenshot-gallery).
 
 ## Install in Herdr Desktop
 
@@ -92,25 +92,6 @@ Captured in Herdr Desktop 0.1.21 on macOS with Core 0.1.23. The fixture uses syn
 | Typography | [Default](screenshots/gap-8.png) · [Larger text, looser line height, and 1.2× zoom](screenshots/typography.png) |
 | Pane borders, veil, padding, and header | [Pack defaults](screenshots/gap-off.png) · [4 px borders, veil off, extra padding, and a 50 px header](screenshots/custom-pane.png) |
 | Single visible pane focus | [`focus_lone: true` on a zoomed pane](screenshots/focus-lone.png) |
-
-## Compatibility with Herdr PR #15
-
-Herdr Desktop 0.1.21 uses its own layout, theme, and settings JSON. [Herdr PR #15](https://github.com/tayiorbeii/herdr/pull/15) is a combined test build for the terminal UI. Its TOML settings cannot be copied into Desktop. Several effects have Desktop counterparts with different scope or units.
-
-| Terminal UI setting in PR #15 | Desktop 0.1.21 counterpart |
-| --- | --- |
-| `rounded_borders` | Layout pane `corners.radii`. The pack uses rounded pane corners when gaps are enabled. The TUI switch also rounds other kinds of frames. |
-| `pane_border_style`, `pane_border_style_active`, `pane_border_style_inactive` | Desktop draws solid pane outlines with configurable width and color. The TUI's light, heavy, double, and dashed glyph styles are specific to terminal frames. |
-| `pane_border_active`, `pane_border_inactive` | Pane `focus.color` and `border.color` select Desktop theme roles. These color the outline. The header uses its own styling. |
-| `pane_gap_cells` | Pane `gap` and the pack's `pane_gaps` choices use logical pixels. |
-| `pane_padding_cells` | `terminal_padding` sets horizontal and vertical terminal insets in logical pixels. |
-| `sidebar_padding_cells` | Layout nodes can have padding. The stock Desktop sidebar has no equivalent setting for cell-based insets inside each expanded section. |
-| `pane_title_tokens`, `pane_manual_label_first` | Desktop has pane header components and `pane.rename`. The stock header has no TOML-style token composer or label precedence switch. |
-| `pane_border_identity_token` | Desktop's pane color roles are defined in the layout. The stock layout has no metadata-driven border color option. |
-| `pane_inactive_bg` | Desktop's pane and theme backgrounds are configurable. There is no built-in inactive-only tint limited to terminal-default background cells. |
-| `inactive_pane_dim_percent`, `inactive_pane_dim_exclude_processes` | Desktop's `veil` overlays the inactive pane. The TUI dimmer targets eligible text colors. Desktop has no matching process-exclusion control, and the TUI exclusion setting is currently inert. |
-| `active_tab_fg`, `active_tab_bg` | The stock tab uses theme or program colors. Desktop has no independent active-tab foreground/background settings in this layout. |
-| `popup_bg`, `popup_border` | Desktop overlays use their components and theme roles. There are no matching settings for the TUI's terminal popups. |
 
 ## License
 
