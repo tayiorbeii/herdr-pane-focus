@@ -4,7 +4,7 @@ An optional layout and two standalone themes for Herdr Desktop 0.1.21. The layou
 
 ![Ink theme with an 8 px gap, a highlighted Build pane, and two dimmed panes](screenshots/gap-8.png)
 
-[See screenshots of the Desktop styling options](#screenshot-gallery).
+[View all 13 screenshots inline](SCREENSHOTS.md).
 
 ## Install in Herdr Desktop
 
@@ -78,6 +78,8 @@ In `layouts/herdr-pane-focus.json`, find the `"id": "main"` block (`content.pane
 - `header`: `{ "height": 32, "program_background": true }` — pane header bar height and background tinting.
 
 ## Screenshot gallery
+
+[View the full inline gallery](SCREENSHOTS.md).
 
 Captured in Herdr Desktop 0.1.21 on macOS with Core 0.1.23. The fixture uses synthetic spaces, pane names, terminal output, and helper status.
 
