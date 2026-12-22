@@ -6,9 +6,9 @@ Captured in Herdr Desktop 0.1.21 with synthetic terminal content. The 8 px gaps 
 
 ## Layout settings
 
-**Controls in Settings → Look → Layout**
+**Controls in Settings → Look → Layout, with pane gaps from Off to 12 px**
 
-![Controls in Settings → Look → Layout](screenshots/layout-settings.png)
+![Controls in Settings → Look → Layout, with pane gaps from Off to 12 px](screenshots/layout-settings.png)
 
 ## Pane gaps
 
@@ -69,3 +69,45 @@ Captured in Herdr Desktop 0.1.21 with synthetic terminal content. The 8 px gaps 
 **Focus highlight on a single zoomed pane**
 
 ![Focus highlight on a single zoomed pane](screenshots/focus-lone.png)
+
+## Pane headers
+
+**Name and branch title, underline focus cue, solid rule, and soft resting text**
+
+![Name and branch title, underline focus cue, solid rule, and soft resting text](screenshots/header-focus-cue.png)
+
+**Label accents with a bar cue and a double rule**
+
+![Label accents with a bar cue and a double rule](screenshots/header-accents.png)
+
+**Bottom headers, tall height, large type, a dot cue, and a rounded rule**
+
+![Bottom headers, tall height, large type, a dot cue, and a rounded rule](screenshots/header-bottom.png)
+
+## Tabs, sidebar, and menus
+
+**Accent active tab with roomy sidebar padding**
+
+![Accent active tab with roomy sidebar padding](screenshots/active-tab-sidebar-padding.png)
+
+**Paper with a contrast tab, a tint cue, and a dashed rule**
+
+![Paper with a contrast tab, a tint cue, and a dashed rule](screenshots/paper-header-tabs.png)
+
+**Pack menu with round corners and a double border**
+
+![Pack menu with round corners and a double border](screenshots/pack-menu-round.png)
+
+## Terminal popup
+
+**Terminal popup as a dialog**
+
+![Terminal popup as a dialog](screenshots/terminal-popup.png)
+
+**Wide popup window with round corners and an accent border**
+
+![Wide popup window with round corners and an accent border](screenshots/terminal-popup-window.png)
+
+**Small popup dialog on Paper**
+
+![Small popup dialog on Paper](screenshots/paper-terminal-popup.png)
